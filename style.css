@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的個人名片</title>
+<style>
+    /* 全域設定：讓網頁撐滿畫面 */
+   
+    body {
+    margin: 0;
+    padding: 20px; /* 加入一點間距，避免手機版太擠 */
+    font-family: sans-serif;
+    background-color: #e9ecef;
+    display: flex;
+    justify-content: center; /* 水平置中 */
+    align-items: center;     /* 垂直置中 */
+    min-height: 100vh;       /* 改用 min-height 確保內容多時不會切掉 */
+}
+
+.container {
+    display: flex;           /* 啟動彈性佈局 */
+    flex-direction: row;     /* 讓內容「橫著排」 */
+    gap: 20px;               /* 卡片之間的間距 */
+    flex-wrap: wrap;         /* 重要！當螢幕太窄時，卡片會自動掉到下一行 */
+    justify-content: center; /* 讓所有卡片在容器內水平置中 */
+}
+
+    /* 卡片主體 */
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        text-align: center;
+        max-width: 300px;
+        transition: transform 0.3s;
+    }
+
+    /* 懸停效果：滑鼠移上去會動 */
+    .card:hover {
+        transform: translateY(-10px);
+    }
+
+    /* 圓形頭像 */
+    .profile-img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 5px solid #fff;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+    h1 { margin: 10px 0; color: #333; }
+    .title { color: #007bff; font-weight: bold; margin-bottom: 15px; }
+    .description { color: #666; font-size: 14px; line-height: 1.6; }
+
+    /* 按鈕樣式 */
+    button {
+        margin-top: 20px;
+        padding: 10px 25px;
+        background: #333;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover { background: #555; }
+</style></head>
+<body>
+
+    <div class="container">
+    <div class="card">
+        <img src="https://picsum.photos/150/150?random=1" alt="大頭照" class="profile-img">
+        <h1>王小明</h1>
+        <p class="title">UI 設計師</p>
+        <p class="description">專注於創造美觀的使用者介面。</p>
+        <button class="colorBtn">更換顏色</button>
+    </div>
+
+    <div class="card">
+        <img src="https://picsum.photos/150/150?random=2" alt="大頭照" class="profile-img">
+        <h1>李大華</h1>
+        <p class="title">前端工程師</p>
+        <p class="description">喜歡把設計稿轉化為動態網頁。</p>
+        <button class="colorBtn">更換顏色</button>
+    </div>
+
+    <div class="card">
+        <img src="https://picsum.photos/150/150?random=3" alt="大頭照" class="profile-img">
+        <h1>陳小美</h1>
+        <p class="title">後端工程師</p>
+        <p class="description">負責資料庫與伺服器的邏輯運作。</p>
+        <button class="colorBtn">更換顏色</button>
+    </div>
+</div>
+
+<script>
+    // 1. 抓到畫面上「所有」帶有 colorBtn 類別的按鈕
+    const buttons = document.querySelectorAll('.colorBtn');
+    
+    // 2. 用迴圈幫每個按鈕都裝上「監聽器」
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            // 產生隨機顏色
+            const randomColor = '#' + Math.floor(Math.random()*16777215).toString(16);
+            
+            // 3. 找到離這個按鈕最近的那張「.card」
+            const card = this.closest('.card');
+            
+            // 4. 改變顏色（邊框跟按鈕背景）
+            card.style.borderTop = `10px solid ${randomColor}`;
+            this.style.backgroundColor = randomColor;
+            
+            console.log("顏色更換為: " + randomColor); // 你可以按 F12 看到這行
+        });
+    });
+</script>
+</html>
